@@ -198011,3 +198011,44 @@ const pokemonApi = [
   "weight": 185
 }
 ];
+
+
+
+
+// Otro metodo, clase 16/12/2024 //
+
+
+async function getPokemonListFromApi() {
+  const httpResponse = await fetch(
+    "https://pokeapi.co/api/v2/pokemon"
+  );
+  const pokemons = await httpResponse.json();
+
+
+  // Con el map genero una nueva peticion HTTP para cda pokemon en un array. Tendre un array de peticiones //
+
+  const allDetailedRequest = pokemons.results.map(pokemon =>      getPokemonDetailFromApiByName(pokemon.name)
+  );
+
+  // Esto es un array de objetos { status, value }  Nos interesa el value //
+
+  const allPokemonSettled = await Promise.allSettled(allDetailedRequest);
+
+  // recorre el array anterior generando uno nuevo (ya que es map), solo con la propiedad value //
+  return allPokemonSettled.map(pokemonSettled => pokemonSettled.value);
+}
+
+async function getPokemonDetailFromApiByName(name){
+  const httpResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
+  const pokemon = await httpResponse.json();
+  return pokemon;
+}
+
+
+async function getCharacterDetailFromApiById(id) {
+  const httpResponse = await fetch(
+      `https://pokeapi.co/api/v2/pokemon/${id}`
+  );
+  const character = await httpResponse.json();
+  return character;
+}

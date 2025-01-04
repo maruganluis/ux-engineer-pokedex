@@ -145,7 +145,6 @@ function renderPokemonTypes(pokemon) {
     
     const typeContainer = document.querySelector('.type__label');
 
-    // Cojo mis variables de colores de tipo y hago un objeto con ellas para saber que color añadir en función del tipo //
 
     pokemon.types.forEach(typeInfo => {
         const typeName = typeInfo.type.name; 
@@ -156,7 +155,6 @@ function renderPokemonTypes(pokemon) {
         typeLabel.classList.add('subtitle3'); 
         typeLabel.textContent = typeName.charAt(0).toUpperCase() + typeName.slice(1);
 
-        // Aquí meto el color de forma dinamica //
         typeLabel.style.backgroundColor = typeColors[typeName];
 
         
@@ -315,3 +313,26 @@ function updateSectionColors(pokemon) {
 if (selectedPokemon) {
     updateSectionColors(selectedPokemon);
 }
+
+
+
+
+
+
+
+
+
+// Otro metodo, clase 16/12/2024 //
+
+function getCharacterIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id');
+}
+
+async function initPage(){
+    const characterId = getCharacterIdFromUrl();
+    const pkCharacter = await getCharacterDetailFromApiById(characterId);
+    console.log(pkCharacter);
+}
+
+document.addEventListener("DOMContentLoaded", initPage);
