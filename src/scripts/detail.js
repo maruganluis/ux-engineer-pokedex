@@ -13,6 +13,36 @@ const selectedPokemon = findPokemonById(pokemonId);
 console.log('Pokémon seleccionado:', selectedPokemon);
 
 
+// Objeto de JS con el que podremos aplicar colores dinamicamente //
+
+const typeColors = {
+        bug: 'var(--pk-color-bug)',
+        dark: 'var(--pk-color-dark)',
+        dragon: 'var(--pk-color-dragon)',
+        electric: 'var(--pk-color-electric)',
+        fairy: 'var(--pk-color-fairy)',
+        fighting: 'var(--pk-color-fighting)',
+        fire: 'var(--pk-color-fire)',
+        flying: 'var(--pk-color-flying)',
+        ghost: 'var(--pk-color-ghost)',
+        normal: 'var(--pk-color-normal)',
+        grass: 'var(--pk-color-grass)',
+        ground: 'var(--pk-color-ground)',
+        ice: 'var(--pk-color-ice)',
+        poison: 'var(--pk-color-poison)',
+        psychic: 'var(--pk-color-psychic)',
+        rock: 'var(--pk-color-rock)',
+        steel: 'var(--pk-color-steel)',
+        water: 'var(--pk-color-water)',
+};
+
+// Función para aplicar los colores //
+
+function getPrimaryColor(pokemon) {
+    return typeColors[pokemon.types[0].type.name];
+}
+
+
 
 
 // Header dinamico del detail desde el DOM //
@@ -86,27 +116,6 @@ function renderPokemonTypes(pokemon) {
     const typeContainer = document.querySelector('.type__label');
 
     // Cojo mis variables de colores de tipo y hago un objeto con ellas para saber que color añadir en función del tipo //
-
-    const typeColors = {
-        bug: 'var(--pk-color-bug)',
-        dark: 'var(--pk-color-dark)',
-        dragon: 'var(--pk-color-dragon)',
-        electric: 'var(--pk-color-electric)',
-        fairy: 'var(--pk-color-fairy)',
-        fighting: 'var(--pk-color-fighting)',
-        fire: 'var(--pk-color-fire)',
-        flying: 'var(--pk-color-flying)',
-        ghost: 'var(--pk-color-ghost)',
-        normal: 'var(--pk-color-normal)',
-        grass: 'var(--pk-color-grass)',
-        ground: 'var(--pk-color-ground)',
-        ice: 'var(--pk-color-ice)',
-        poison: 'var(--pk-color-poison)',
-        psychic: 'var(--pk-color-psychic)',
-        rock: 'var(--pk-color-rock)',
-        steel: 'var(--pk-color-steel)',
-        water: 'var(--pk-color-water)',
-    };
 
     pokemon.types.forEach(typeInfo => {
         const typeName = typeInfo.type.name; 
@@ -194,27 +203,6 @@ if (selectedPokemon) {
 function renderPokemonStats(pokemon) {
     const statsContainer = document.querySelector('.pokemon__stats');
 
-    const typeColors = {
-        bug: 'var(--pk-color-bug)',
-        dark: 'var(--pk-color-dark)',
-        dragon: 'var(--pk-color-dragon)',
-        electric: 'var(--pk-color-electric)',
-        fairy: 'var(--pk-color-fairy)',
-        fighting: 'var(--pk-color-fighting)',
-        fire: 'var(--pk-color-fire)',
-        flying: 'var(--pk-color-flying)',
-        ghost: 'var(--pk-color-ghost)',
-        normal: 'var(--pk-color-normal)',
-        grass: 'var(--pk-color-grass)',
-        ground: 'var(--pk-color-ground)',
-        ice: 'var(--pk-color-ice)',
-        poison: 'var(--pk-color-poison)',
-        psychic: 'var(--pk-color-psychic)',
-        rock: 'var(--pk-color-rock)',
-        steel: 'var(--pk-color-steel)',
-        water: 'var(--pk-color-water)',
-    };
-
     const primaryType = pokemon.types[0].type.name; 
     const primaryColor = typeColors[primaryType]; 
 
@@ -264,28 +252,6 @@ if (selectedPokemon) {
 function setBackgroundColorByType(pokemon) {
 
     const detailContainer = document.querySelector('.pokemon__detail-container');
-
-    const typeColors = {
-        bug: 'var(--pk-color-bug)',
-        dark: 'var(--pk-color-dark)',
-        dragon: 'var(--pk-color-dragon)',
-        electric: 'var(--pk-color-electric)',
-        fairy: 'var(--pk-color-fairy)',
-        fighting: 'var(--pk-color-fighting)',
-        fire: 'var(--pk-color-fire)',
-        flying: 'var(--pk-color-flying)',
-        ghost: 'var(--pk-color-ghost)',
-        normal: 'var(--pk-color-normal)',
-        grass: 'var(--pk-color-grass)',
-        ground: 'var(--pk-color-ground)',
-        ice: 'var(--pk-color-ice)',
-        poison: 'var(--pk-color-poison)',
-        psychic: 'var(--pk-color-psychic)',
-        rock: 'var(--pk-color-rock)',
-        steel: 'var(--pk-color-steel)',
-        water: 'var(--pk-color-water)',
-    };
-
     const primaryType = pokemon.types[0].type.name; 
 
     detailContainer.style.backgroundColor = typeColors[primaryType];
@@ -299,27 +265,6 @@ if (selectedPokemon) {
 
 function updateSectionColors(pokemon) {
     
-    const typeColors = {
-        bug: 'var(--pk-color-bug)',
-        dark: 'var(--pk-color-dark)',
-        dragon: 'var(--pk-color-dragon)',
-        electric: 'var(--pk-color-electric)',
-        fairy: 'var(--pk-color-fairy)',
-        fighting: 'var(--pk-color-fighting)',
-        fire: 'var(--pk-color-fire)',
-        flying: 'var(--pk-color-flying)',
-        ghost: 'var(--pk-color-ghost)',
-        normal: 'var(--pk-color-normal)',
-        grass: 'var(--pk-color-grass)',
-        ground: 'var(--pk-color-ground)',
-        ice: 'var(--pk-color-ice)',
-        poison: 'var(--pk-color-poison)',
-        psychic: 'var(--pk-color-psychic)',
-        rock: 'var(--pk-color-rock)',
-        steel: 'var(--pk-color-steel)',
-        water: 'var(--pk-color-water)',
-    };
-
     const primaryType = pokemon.types[0].type.name; 
     const primaryColor = typeColors[primaryType]; 
 
