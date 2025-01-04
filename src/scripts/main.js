@@ -10,7 +10,7 @@ function renderPokemon(pokemonApi) {
     pokemonCard.innerHTML = `
         <header class="pokemon__card-info">
             <p class="pokemon__card-number caption">#0${pokemonApi.order}</p>
-                 <h1 class="pokemon__card-name body3">${pokemonApi.name}</h1>
+                 <h1 class="pokemon__card-name body3">${pokemonApi.name.charAt(0).toUpperCase() + pokemonApi.name.slice(1)}
         </header>
         <section class="pokemon__card-body">
             <div class="pokemon__card-image">
@@ -44,20 +44,15 @@ function filterPokemonList() {
 
     const searchBar = document.querySelector(`.pokedex__searchbar`);
 
-    // Evento que "escucha" al input search cuando interactuo con él //
-
-    searchBar.addEventListener(`input`, function () {
-
         // Guardo el pokemon que se busca en el input //
 
-        const result = searchBar.value; 
+        const result = searchBar.value.trim().toLowerCase();
 
         // filter recorre la lista de datos de mi pokemonApi y trata de encontrar los relacionados con el "result" que es lo que he escrito en la searchbar //
 
-        const filteredPokemons = pokemonApi.filter(function(pokemon) {
-            return pokemon.name.includes(result);
-        }
-        );
+        const filteredPokemons = pokemonApi.filter((pokemon) =>
+                pokemon.name.toLowerCase().includes(result)
+            );
 
 
         // Arrojo la información al contenedor vacio, sino me estaba replicando el html existente + los resultados de la busqueda //
@@ -72,8 +67,7 @@ function filterPokemonList() {
             renderPokemon(pokemon);
         }
         );
-    });
-}
+    };
 
 const searchBar = document.querySelector(`.pokedex__searchbar`);
 searchBar.addEventListener(`input`, filterPokemonList);
