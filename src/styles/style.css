@@ -291,15 +291,9 @@ body {
     flex-wrap: wrap;
     align-items: center;
     flex-direction: row;
-}
-
-.type__label {
-    width: fit-content;
-    height: fit-content;
     padding: var(--pk-spacing-tiny) var(--pk-spacing-xs);
     color: var(--pk-color-white);
     border-radius: var(--pk-rounded-lg);
-    margin:auto;
 }
 
 
